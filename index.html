@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AyitiZ Wallpapers | Solidarité Haïti & Salvador — Haute Résolution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Overlay mobile pour sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Barre latérale (Sidebar) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-emblem">
+        <span class="flag-dot haiti-blue"></span>
+        <span class="flag-dot haiti-red"></span>
+        <span class="flag-dot salvador-blue"></span>
+      </div>
+      <div class="brand-text">
+        <h2>AyitiZ <span>Studio</span></h2>
+        <p data-i18n="brandSub">Haïti × El Salvador</p>
+      </div>
+      <button class="close-sidebar" id="closeSidebar" aria-label="Fermer le menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#hero" class="nav-link active">
+        <i class="fas fa-shield-halved"></i>
+        <span data-i18n="navMovement">Le Mouvement</span>
+      </a>
+      <a href="#gallery" class="nav-link">
+        <i class="fas fa-images"></i>
+        <span data-i18n="navGallery">Fonds d'Écran 4K</span>
+      </a>
+      <a href="#support" class="nav-link">
+        <i class="fas fa-hand-holding-heart"></i>
+        <span data-i18n="navSupport">Supporter ($2 à X)</span>
+      </a>
+      <a href="#author" class="nav-link">
+        <i class="fas fa-user-tie"></i>
+        <span data-i18n="navAuthor">À propos de l'auteur</span>
+      </a>
+      <a href="#copyright" class="nav-link">
+        <i class="fas fa-copyright"></i>
+        <span data-i18n="navCopyright">Droits d'auteur</span>
+      </a>
+      <a href="#events" class="nav-link">
+        <i class="fas fa-calendar-alt"></i>
+        <span data-i18n="navEvents">Événements</span>
+      </a>
+      <a href="#footer-contact" class="nav-link">
+        <i class="fas fa-envelope"></i>
+        <span data-i18n="navContact">Contact</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-controls">
+      <!-- Sélecteur de langue -->
+      <div class="control-group">
+        <label for="langSelect"><i class="fas fa-globe"></i> <span data-i18n="langLabel">Langue</span></label>
+        <select id="langSelect" aria-label="Choisir la langue">
+          <option value="fr" selected>Français (FR)</option>
+          <option value="en">English (EN)</option>
+          <option value="es">Español (ES)</option>
+        </select>
+      </div>
+
+      <!-- Mode nuit switchable -->
+      <button class="theme-toggle" id="themeToggle" type="button">
+        <i class="fas fa-moon" id="themeIcon"></i>
+        <span id="themeText" data-i18n="darkMode">Mode Nuit</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Contenu Principal -->
+  <div class="main-wrapper">
+
+    <!-- En-tête supérieur (Header) -->
+    <header class="topbar">
+      <button class="menu-toggle" id="openSidebar" aria-label="Ouvrir le menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="topbar-badge">
+        <span class="pulse-dot"></span>
+        <span data-i18n="topbarBanner">Collection Officielle Haute Résolution — Téléchargement Gratuit</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="quick-support-btn" onclick="triggerSupportRedirect()">
+          <i class="fas fa-heart"></i>
+          <span data-i18n="btnSupportTop">Supporter</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Section Héro : Informations convaincantes sur le mouvement -->
+    <section id="hero" class="hero-section">
+      <div class="hero-card">
+        <div class="hero-pill">
+          <i class="fas fa-handshake"></i>
+          <span data-i18n="heroPill">ALLIANCE SOLIDAIRE • HAÏTI & EL SALVADOR</span>
+        </div>
+
+        <h1 data-i18n="heroTitle">
+          Montrez votre support sur vos écrans !<br>
+          <span>Ordinateur, Téléphone et Tablette.</span>
+        </h1>
+
+        <p class="hero-lead" data-i18n="heroLead">
+          Une image téléchargée pour montrer votre support pour le mouvement d’aide de sécurité en Haïti avec la précieuse et incommensurable aide du Salvador. Chaque fond d’écran fusionne nos couleurs nationales en haute définition universelle pour porter un message d'espoir, de paix et de renaissance sur tous vos appareils.
+        </p>
+
+        <div class="device-badges">
+          <div class="device-pill"><i class="fas fa-mobile-screen-button"></i> <span data-i18n="devPhone">Téléphone</span></div>
+          <div class="device-pill"><i class="fas fa-tablet-screen-button"></i> <span data-i18n="devTablet">Tablette</span></div>
+          <div class="device-pill"><i class="fas fa-laptop"></i> <span data-i18n="devDesktop">Ordinateur</span></div>
+          <div class="device-pill"><i class="fas fa-expand"></i> <span>4K UHD • 2160×3840 px</span></div>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#gallery" class="btn-primary">
+            <i class="fas fa-arrow-down"></i>
+            <span data-i18n="heroExploreBtn">Explorer et Télécharger Gratuitement</span>
+          </a>
+          <button type="button" class="btn-secondary" onclick="triggerSupportRedirect()">
+            <i class="fas fa-hand-holding-dollar"></i>
+            <span data-i18n="heroSupportBtn">Supporter le Projet ($2 à X)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galerie de Fonds d'Écran -->
+    <section id="gallery" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-tag" data-i18n="galleryTag">GALERIE OFFICIELLE</span>
+          <h2 data-i18n="galleryTitle">Fonds d'Écran Haute Résolution</h2>
+        </div>
+        <p class="section-desc" data-i18n="galleryDesc">
+          Cliquez sur « Télécharger » pour enregistrer gratuitement chaque création en pleine résolution sur votre téléphone, tablette ou ordinateur.
+        </p>
+      </div>
+
+      <!-- Grille générée dynamiquement par script.js -->
+      <div class="wallpaper-grid" id="wallpaperGrid"></div>
+    </section>
+
+    <!-- Section Support & Méthodes de Paiement -->
+    <section id="support" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-tag" data-i18n="supportTag">CONTRIBUTION & SOLIDARITÉ</span>
+          <h2 data-i18n="supportTitle">Supporter le Mouvement : De $2 à X</h2>
+        </div>
+        <p class="section-desc" data-i18n="supportIntro">
+          Tous les fonds d'écran sont accessibles gratuitement. Si vous souhaitez soutenir les créations numériques et les initiatives communautaires en Haïti, choisissez votre contribution libre (de 2 $ à X) via l'un des canaux officiels ci-dessous.
+        </p>
+      </div>
+
+      <!-- Bannière de remerciement dynamique déclenchée au clic sur "Supporter" -->
+      <div class="thank-you-banner" id="thankYouBanner" role="alert">
+        <div class="thank-you-icon"><i class="fas fa-heart-circle-check"></i></div>
+        <div>
+          <h3 data-i18n="thankYouTitle">Merci infiniment pour votre générosité et votre soutien !</h3>
+          <p data-i18n="thankYouMsg">Maintenant vous aurez à choisir votre méthode de support.</p>
+        </div>
+      </div>
+
+      <!-- Liens rapides d'accès aux méthodes -->
+      <div class="support-quick-links">
+        <button type="button" class="method-jump-btn moncash-pill" onclick="focusPaymentMethod('card-moncash')">
+          <i class="fas fa-mobile-alt"></i> MonCash
+        </button>
+        <button type="button" class="method-jump-btn natcash-pill" onclick="focusPaymentMethod('card-natcash')">
+          <i class="fas fa-wallet"></i> NatCash
+        </button>
+        <button type="button" class="method-jump-btn zelle-pill" onclick="focusPaymentMethod('card-zelle')">
+          <i class="fas fa-university"></i> Zelle
+        </button>
+      </div>
+
+      <!-- Cartes détaillées MonCash, NatCash et Zelle -->
+      <div class="payment-grid" id="paymentMethodsList">
+        
+        <!-- MonCash -->
+        <div class="payment-card" id="card-moncash">
+          <div class="payment-card-header moncash-header">
+            <span class="payment-badge">MonCash (Haïti)</span>
+            <i class="fas fa-mobile-screen"></i>
+          </div>
+          <div class="payment-card-body">
+            <p class="api-note" data-i18n="apiNotice">
+              Transfert direct vers le compte officiel (API automatisée non active actuellement).
+            </p>
+            <div class="account-detail">
+              <span class="detail-label" data-i18n="labelAccountName">Nom du compte :</span>
+              <strong>Waulney Saintilien</strong>
+            </div>
+            <div class="account-detail">
+              <span class="detail-label" data-i18n="labelPhoneNum">Numéro MonCash :</span>
+              <div class="copy-row">
+                <a href="tel:+50934137165" class="account-value">+509 34 13 7165</a>
+                <button type="button" class="copy-btn" onclick="copyText('+509 34 13 7165', this)" title="Copier">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NatCash -->
+        <div class="payment-card" id="card-natcash">
+          <div class="payment-card-header natcash-header">
+            <span class="payment-badge">NatCash (Haïti)</span>
+            <i class="fas fa-money-bill-transfer"></i>
+          </div>
+          <div class="payment-card-body">
+            <p class="api-note" data-i18n="apiNotice">
+              Transfert direct vers le compte officiel (API automatisée non active actuellement).
+            </p>
+            <div class="account-detail">
+              <span class="detail-label" data-i18n="labelAccountName">Nom du compte :</span>
+              <strong>Waulney Saintilien</strong>
+            </div>
+            <div class="account-detail">
+              <span class="detail-label" data-i18n="labelNatcashNum">Numéro NatCash :</span>
+              <div class="copy-row">
+                <a href="tel:+50932108221" class="account-value">+509 32 10 8221</a>
+                <button type="button" class="copy-btn" onclick="copyText('+509 32 10 8221', this)" title="Copier">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zelle -->
+        <div class="payment-card" id="card-zelle">
+          <div class="payment-card-header zelle-header">
+            <span class="payment-badge">Zelle (International / USA)</span>
+            <i class="fas fa-globe-americas"></i>
+          </div>
+          <div class="payment-card-body">
+            <p class="api-note" data-i18n="zelleNotice">
+              Paiement international rapide via Zelle.
+            </p>
+            <div class="account-detail">
+              <span class="detail-label" data-i18n="labelZelleName">Nom Zelle :</span>
+              <strong>Gladese Saintilvert</strong>
+            </div>
+            <div class="account-detail">
+              <span class="detail-label" data-i18n="labelZelleNum">Numéro Zelle :</span>
+              <div class="copy-row">
+                <a href="tel:+19546480938" class="account-value">+1 (954) 648-0938</a>
+                <button type="button" class="copy-btn" onclick="copyText('+1 (954) 648-0938', this)" title="Copier">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+            </div>
+            <div class="zelle-warning">
+              <i class="fas fa-circle-info"></i>
+              <span data-i18n="zelleContactMention">
+                Contactez l’un des numéros +509 (+509 34 13 7165 ou +509 32 10 8221) pour tout paiement qui sera fait par Zelle.
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section À propos de l'auteur & Droits d'auteur -->
+    <section id="author" class="section-block two-col-section">
+      
+      <!-- À propos de l'auteur -->
+      <div class="info-panel author-panel">
+        <span class="section-tag" data-i18n="authorTag">CRÉATEUR & VISION</span>
+        <h2 data-i18n="authorTitle">À propos de l’auteur</h2>
+        <div class="author-identity">
+          <div class="author-avatar">WS</div>
+          <div>
+            <h3>Waulney Saintilien</h3>
+            <p class="author-role" data-i18n="authorRole">Fondateur & Président — Groupe AyitiZ</p>
+          </div>
+        </div>
+        <p class="panel-text" data-i18n="authorBio">
+          Ayant étudié pendant 2 ans les sciences économiques et 5 ans les sciences informatiques, Waulney Saintilien veut toujours mettre ses projets et connaissances au service de son pays. Avec son groupe <strong>AyitiZ</strong> réunissant les jeunes de la génération Z autour de projets communs et bénéfiques pour tous, il conçoit des œuvres numériques, éducatives et culturelles pour inspirer et rassembler.
+        </p>
+        <div class="author-contacts">
+          <a href="tel:+50934137165" class="chip-link"><i class="fas fa-phone"></i> +509 34 13 7165</a>
+          <a href="tel:+50932108221" class="chip-link"><i class="fas fa-phone"></i> +509 32 10 8221</a>
+          <a href="https://www.instagram.com/ayitiz_game/" target="_blank" rel="noopener noreferrer" class="chip-link insta-chip">
+            <i class="fab fa-instagram"></i> @ayitiz_game
+          </a>
+        </div>
+      </div>
+
+      <!-- Informations & Droits d'auteur (résumé professionnel en points clés) -->
+      <div class="info-panel copyright-panel" id="copyright">
+        <span class="section-tag" data-i18n="copyTag">PROPRIÉTÉ INTELLECTUELLE</span>
+        <h2 data-i18n="copyTitle">Informations & Droits d’auteur</h2>
+        <ul class="copyright-list">
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span data-i18n="copyPoint1"><strong>Soutien à la création :</strong> Le respect des droits d’auteur encourage la création artistique et la poursuite des œuvres numériques et culturelles.</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span data-i18n="copyPoint2"><strong>Usage personnel autorisé :</strong> Téléchargement gratuit pour habiller vos écrans de téléphone, tablette et ordinateur.</span>
+          </li>
+          <li>
+            <i class="fas fa-check-circle"></i>
+            <span data-i18n="copyPoint3"><strong>Engagement collectif :</strong> Ensemble, nous bâtissons une culture dynamique, solidaire et respectueuse du travail de chacun.</span>
+          </li>
+        </ul>
+        <p class="copyright-thanks" data-i18n="copyThanks">
+          Merci sincèrement de votre soutien et de votre engagement.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Section Events -->
+    <section id="events" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-tag" data-i18n="eventsTag">AGENDA CULTUREL & COMMUNAUTAIRE</span>
+          <h2 data-i18n="eventsTitle">Événements à venir</h2>
+        </div>
+      </div>
+
+      <div class="events-empty-box">
+        <div class="events-icon"><i class="fas fa-calendar-day"></i></div>
+        <h3 data-i18n="eventsEmptyHeading">Rien à afficher pour ce moment</h3>
+        <p data-i18n="eventsEmptySub">Les événements à venir s’afficheront ici.</p>
+      </div>
+    </section>
+
+    <!-- Pied de page (Footer) -->
+    <footer id="footer-contact" class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>AyitiZ <span>Wallpapers</span></h3>
+          <p data-i18n="footerDesc">
+            Plateforme officielle de fonds d'écran haute résolution célébrant l'amitié, la sécurité et la solidarité entre Haïti et El Salvador.
+          </p>
+          <a href="https://www.instagram.com/ayitiz_game/" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+            <i class="fab fa-instagram"></i>
+            <span>Instagram : @ayitiz_game</span>
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerContactTitle">Contact Direct de l'Auteur</h4>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:waulneysaintilien@gmail.com" class="email-link">waulneysaintilien@gmail.com</a>
+            <button type="button" class="copy-btn-sm" onclick="copyText('waulneysaintilien@gmail.com', this)" data-i18n-title="copyEmailTip" title="Copier l'adresse email">
+              <i class="fas fa-copy"></i> <span data-i18n="btnCopy">Copier</span>
+            </button>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+50934137165">+509 34 13 7165</a>
+            <span class="sep">|</span>
+            <a href="tel:+50932108221">+509 32 10 8221</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerNavTitle">Navigation Rapide</h4>
+          <ul class="footer-links">
+            <li><a href="#hero" data-i18n="navMovement">Le Mouvement</a></li>
+            <li><a href="#gallery" data-i18n="navGallery">Fonds d'Écran 4K</a></li>
+            <li><a href="#support" onclick="triggerSupportRedirect()" data-i18n="navSupport">Supporter ($2 à X)</a></li>
+            <li><a href="#author" data-i18n="navAuthor">À propos de l'auteur</a></li>
+            <li><a href="#events" data-i18n="navEvents">Événements</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 <strong>Waulney Saintilien — AyitiZ</strong>. <span data-i18n="footerRights">Tous droits réservés.</span></p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modale d'aperçu plein écran -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Fermer"><i class="fas fa-times"></i></button>
+      <div class="lightbox-header">
+        <h3 id="lightboxTitle">Titre</h3>
+        <span id="lightboxMeta">2160 × 3840 px • 4K UHD</span>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+      <div class="lightbox-footer">
+        <a id="lightboxDownloadBtn" href="#" download class="btn-primary">
+          <i class="fas fa-download"></i>
+          <span data-i18n="btnDownloadHD">Télécharger Haute Résolution</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toastNotification"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
